@@ -1,0 +1,169 @@
+{%- macro format_float(value, precision=2) -%}
+{%- set value = frappe.utils.flt(value) -%}
+{%- if frappe.utils.cint(precision) == 3 %}
+{{ "%.3f" % value|abs }}
+{%- elif frappe.utils.cint(precision) == 4 -%}
+{{ "%.4f" % value|abs }}
+{%- else -%}
+{{ "%.2f" % value|abs }}
+{%- endif %}
+{%- endmacro -%}
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+    {%- if doc.zatca_simplified_tax_invoice %}
+    {ext:UBLExtensions}
+    {%- endif %}
+    <cbc:ProfileID>reporting:1.0</cbc:ProfileID>
+    <cbc:ID>{{ doc.name }}</cbc:ID>
+    <cbc:UUID>{{ doc.zatca_uuid }}</cbc:UUID>
+    <cbc:IssueDate>{{ doc.posting_date }}</cbc:IssueDate>
+    <cbc:IssueTime>{{ doc.zatca_inv_issue_time }}</cbc:IssueTime>
+    <cbc:InvoiceTypeCode name="{{ doc.type_code_name }}">{{ doc.zatca_type_code }}</cbc:InvoiceTypeCode>
+    <cbc:Note languageID="ar">ABC</cbc:Note>
+    <cbc:DocumentCurrencyCode>SAR</cbc:DocumentCurrencyCode>
+    <cbc:TaxCurrencyCode>SAR</cbc:TaxCurrencyCode>
+    {%- if doc.zatca_type_code in [383, 381] and doc.return_against %}
+        <cac:BillingReference>
+            <cac:InvoiceDocumentReference>
+                <cbc:ID>{{ doc.return_against }}</cbc:ID>
+            </cac:InvoiceDocumentReference>
+        </cac:BillingReference>
+    {%- endif %}<cac:AdditionalDocumentReference>
+        <cbc:ID>ICV</cbc:ID>
+        <cbc:UUID>10</cbc:UUID>
+    </cac:AdditionalDocumentReference>
+    <cac:AdditionalDocumentReference>
+        <cbc:ID>PIH</cbc:ID>
+        <cac:Attachment>
+            <cbc:EmbeddedDocumentBinaryObject mimeCode="text/plain">{{ doc.zatca_pih }}</cbc:EmbeddedDocumentBinaryObject>
+        </cac:Attachment>
+    </cac:AdditionalDocumentReference>
+    {%- if doc.zatca_simplified_tax_invoice %}
+    {QR}
+    {%- endif %}
+    <cac:AccountingSupplierParty>
+        <cac:Party>
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="{{ doc.supplier_scheme_type }}">{{ settings.cr_number }}</cbc:ID>
+            </cac:PartyIdentification>
+            <cac:PostalAddress>
+                <cbc:StreetName>{{ company_address.address_line1 if company_address.address_line1 else "" }}</cbc:StreetName>
+                <cbc:BuildingNumber>{{ company_address.building_number if company_address.building_number else "" }}</cbc:BuildingNumber>
+                <cbc:PlotIdentification>{{ company_address.plot if company_address.plot else "" }}</cbc:PlotIdentification>
+                <cbc:CitySubdivisionName>{{ company_address.subdivision if company_address.subdivision else "" }}</cbc:CitySubdivisionName>
+                <cbc:CityName>{{ company_address.city if company_address.city else "" }}</cbc:CityName>
+                <cbc:PostalZone>{{ company_address.pincode if company_address.pincode else "" }}</cbc:PostalZone>
+                <cac:Country>
+                    <cbc:IdentificationCode>{{ company_address.country_code if company_address.country_code else "" }}</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:PostalAddress>
+            <cac:PartyTaxScheme>
+                    <cbc:CompanyID>{{ settings.tax_id }}</cbc:CompanyID>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>{{ settings.organization_name }}</cbc:RegistrationName>
+            </cac:PartyLegalEntity>
+        </cac:Party>
+    </cac:AccountingSupplierParty>
+    <cac:AccountingCustomerParty>
+        <cac:Party>
+            <cac:PartyIdentification>
+                <cbc:ID schemeID="{{ doc.customer_tax_scheme_type }}">{{ doc.customer_tax_id }}</cbc:ID>
+            </cac:PartyIdentification>
+            {%- if not doc.zatca_simplified_tax_invoice %}
+            <cac:PostalAddress>
+                <cbc:StreetName>{{ customer_address.address_line1 if customer_address.address_line1 else "" }}</cbc:StreetName>
+                <cbc:BuildingNumber>{{ customer_address.building_number if customer_address.building_number else "" }}</cbc:BuildingNumber>
+                <cbc:PlotIdentification>{{ customer_address.plot if customer_address.plot else "" }}</cbc:PlotIdentification>
+                <cbc:CitySubdivisionName>{{ customer_address.subdivision if customer_address.subdivision else "" }}</cbc:CitySubdivisionName>
+                <cbc:CityName>{{ customer_address.city if customer_address.city else "" }}</cbc:CityName>
+                <cbc:PostalZone>{{ customer_address.pincode if customer_address.pincode else "" }}</cbc:PostalZone>
+                <cac:Country>
+                    <cbc:IdentificationCode>{{ customer_address.country_code if customer_address.country_code else "" }}</cbc:IdentificationCode>
+                </cac:Country>
+            </cac:PostalAddress>
+            {%- endif %}
+            <cac:PartyTaxScheme>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:PartyTaxScheme>
+            <cac:PartyLegalEntity>
+                <cbc:RegistrationName>{{ doc.customer }}</cbc:RegistrationName>
+            </cac:PartyLegalEntity>
+        </cac:Party>
+    </cac:AccountingCustomerParty>
+    <cac:Delivery>
+      <cbc:ActualDeliveryDate>{{ doc.posting_date }}</cbc:ActualDeliveryDate>
+    </cac:Delivery>
+    {%- if doc.zatca_type_code in [383, 381] and doc.return_against %}
+    <cac:PaymentMeans>
+        <cbc:PaymentMeansCode listID="UN/ECE 4461">1</cbc:PaymentMeansCode>
+        <cbc:InstructionNote>{{ doc.zatca_debit_credit_reason or 'CANCELLATION_OR_TERMINATION' }}</cbc:InstructionNote>
+    </cac:PaymentMeans>
+    {%- endif %}
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="SAR">{{ format_float(doc.base_total_taxes_and_charges) }}</cbc:TaxAmount>
+    </cac:TaxTotal>
+    <cac:TaxTotal>
+        <cbc:TaxAmount currencyID="SAR">{{ format_float(doc.base_total_taxes_and_charges) }}</cbc:TaxAmount>
+        <cac:TaxSubtotal>
+            <cbc:TaxableAmount currencyID="SAR">{{ format_float(doc.base_net_total) }}</cbc:TaxableAmount>
+            <cbc:TaxAmount currencyID="SAR">{{ format_float(doc.base_total_taxes_and_charges) }}</cbc:TaxAmount>
+             <cac:TaxCategory>
+                <cbc:ID schemeID="UN/ECE 5305" schemeAgencyID="6">{{ doc.zatca_tax_category }}</cbc:ID>
+                {%- if doc.zatca_tax_category == 'S' %}
+                <cbc:Percent>{{ doc.vat_percent }}</cbc:Percent>
+                {%- else -%}
+                <cbc:Percent>0.00</cbc:Percent>
+                {%- if doc.zatca_tax_code and doc.zatca_tax_reason %}
+                <cbc:TaxExemptionReasonCode>{{ doc.zatca_tax_code }}</cbc:TaxExemptionReasonCode>
+                <cbc:TaxExemptionReason>{{ doc.zatca_tax_reason }}</cbc:TaxExemptionReason>
+                {%- endif %}
+                {%- endif %}
+                <cac:TaxScheme>
+                   <cbc:ID schemeID="UN/ECE 5153" schemeAgencyID="6">VAT</cbc:ID>
+                </cac:TaxScheme>
+             </cac:TaxCategory>
+        </cac:TaxSubtotal>
+    </cac:TaxTotal>
+    <cac:LegalMonetaryTotal>
+        <cbc:LineExtensionAmount currencyID="SAR">{{ format_float(doc.base_total) }}</cbc:LineExtensionAmount>
+        <cbc:TaxExclusiveAmount currencyID="SAR">{{ format_float(doc.base_net_total) }}</cbc:TaxExclusiveAmount>
+        <cbc:TaxInclusiveAmount currencyID="SAR">{{ format_float(doc.base_total+doc.base_total_taxes_and_charges) }}</cbc:TaxInclusiveAmount>
+        <cbc:PrepaidAmount currencyID="SAR">{{ format_float(doc.total_advance) }}</cbc:PrepaidAmount>
+        <cbc:PayableAmount currencyID="SAR">{{ format_float((doc.base_total+doc.base_total_taxes_and_charges)-doc.total_advance) }}</cbc:PayableAmount>
+    </cac:LegalMonetaryTotal> 
+    {%- for row in doc.items %}
+    <cac:InvoiceLine>
+        <cbc:ID>{{ row.idx }}</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="PCE">{{ abs(row.qty) }}</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="SAR">{{ abs(row.base_amount) }}</cbc:LineExtensionAmount>
+        <cac:TaxTotal>
+            <cbc:TaxAmount currencyID="SAR">{{ format_float((row.tax_rate*row.base_amount)/100) }}</cbc:TaxAmount>
+            <cbc:RoundingAmount currencyID="SAR">{{ format_float(row.base_amount+(row.tax_rate*row.base_amount)/100) }}</cbc:RoundingAmount>
+        </cac:TaxTotal>
+        <cac:Item>
+            <cbc:Description>{{ row.description | striptags | safe }}</cbc:Description>
+            <cbc:Name>{{ row.item_name }}</cbc:Name>
+            <cac:SellersItemIdentification>
+                <cbc:ID>{{ row.item_code }}</cbc:ID>
+            </cac:SellersItemIdentification>
+            <cac:ClassifiedTaxCategory>
+                <cbc:ID>{{ doc.zatca_tax_category }}</cbc:ID>
+                <cbc:Percent>{{ format_float(row.tax_rate) }}</cbc:Percent>
+                <cac:TaxScheme>
+                    <cbc:ID>VAT</cbc:ID>
+                </cac:TaxScheme>
+            </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+            <cbc:PriceAmount currencyID="SAR">{{ format_float(row.base_rate) }}</cbc:PriceAmount>
+        </cac:Price>
+    </cac:InvoiceLine>    
+    {%- endfor %}
+</Invoice>

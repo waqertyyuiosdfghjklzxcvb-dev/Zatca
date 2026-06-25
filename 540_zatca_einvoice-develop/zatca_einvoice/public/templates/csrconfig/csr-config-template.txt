@@ -1,0 +1,29 @@
+oid_section = OIDs
+[OIDs]
+certificateTemplateName = 1.3.6.1.4.1.311.20.2
+[req]
+default_bits = 2048
+emailAddress = {{ doc.organization_email }}
+req_extensions = v3_req
+x509_extensions = v3_ca
+prompt = no
+default_md = sha 256
+req_extensions = req_ext
+distinguished_name = dn
+[dn]
+C = {{ doc.country_code }}
+OU = {{ doc.organization_unit_name }}
+O = {{ doc.organization_name }}
+CN = {{ doc.organization_name }}
+[v3_req]
+basicConstraints = CA:FALSE
+keyUsage = digitalSignature, nonRepudiation, keyEncipherment
+[req_ext]
+certificateTemplateName = ASN1:PRINTABLESTRING:{{doc.cert_template_name}}
+subjectAltName = dirName:alt_names
+[alt_names]
+SN = {{ doc.egs_serial_number }}
+UID = {{ doc.tax_id }}
+title = {{ doc.invoice_type }}
+registeredAddress = "{{ doc.address_display }}"
+businessCategory = {{ doc.industry }}

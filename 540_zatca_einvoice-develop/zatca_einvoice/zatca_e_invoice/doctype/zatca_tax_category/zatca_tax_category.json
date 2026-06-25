@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "autoname": "field:tax_code",
+ "creation": "2023-12-10 09:45:26.338491",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tax_category",
+  "tax_code",
+  "description_en",
+  "description_ar"
+ ],
+ "fields": [
+  {
+   "fieldname": "tax_category",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tax Category",
+   "options": "Tax Category",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "tax_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tax Code",
+   "unique": 1
+  },
+  {
+   "fieldname": "description_en",
+   "fieldtype": "Data",
+   "label": "Description En"
+  },
+  {
+   "fieldname": "description_ar",
+   "fieldtype": "Data",
+   "label": "Description Ar"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2023-12-24 17:49:42.201631",
+ "modified_by": "Administrator",
+ "module": "ZATCA E-Invoice",
+ "name": "ZATCA Tax Category",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "description_en"
+}

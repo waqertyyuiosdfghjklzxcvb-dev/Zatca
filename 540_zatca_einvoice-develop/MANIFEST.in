@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include zatca_einvoice *.css
+recursive-include zatca_einvoice *.csv
+recursive-include zatca_einvoice *.html
+recursive-include zatca_einvoice *.ico
+recursive-include zatca_einvoice *.js
+recursive-include zatca_einvoice *.json
+recursive-include zatca_einvoice *.md
+recursive-include zatca_einvoice *.png
+recursive-include zatca_einvoice *.py
+recursive-include zatca_einvoice *.svg
+recursive-include zatca_einvoice *.txt
+recursive-exclude zatca_einvoice *.pyc

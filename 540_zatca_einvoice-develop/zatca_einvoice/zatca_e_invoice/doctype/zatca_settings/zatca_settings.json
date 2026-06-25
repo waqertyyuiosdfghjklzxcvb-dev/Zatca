@@ -1,0 +1,507 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:organization_name",
+ "creation": "2023-10-29 11:45:45.011713",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "common_name",
+  "egs_serial_number",
+  "invoice_type",
+  "scheme",
+  "column_break_jb4cg",
+  "organization_name",
+  "tax_id",
+  "organization_unit_name",
+  "cr_number",
+  "organization_email",
+  "column_break_liapp",
+  "country_code",
+  "industry",
+  "location_address",
+  "address_display",
+  "configuration_section",
+  "zatca_invoice_posting_mechanism",
+  "enabled",
+  "column_break_zlmi5",
+  "base_url",
+  "compliance_invoice_section",
+  "customer",
+  "customer_co",
+  "customer_address",
+  "taxes_and_charges",
+  "column_break_egzhv",
+  "company",
+  "income_account",
+  "column_break_vkyll",
+  "item",
+  "debit_to",
+  "standard_invoices_section",
+  "standard_invoice",
+  "standard_debit_invoice",
+  "column_break_e2z8r",
+  "standard_credit_invoice",
+  "simplified_invoices_section",
+  "simplified_invoice",
+  "simplified_debit_invoice",
+  "column_break_oyzwq",
+  "simplified_credit_invoice",
+  "public_and_private_key_section",
+  "public_key_content",
+  "public_key_file",
+  "column_break_pcx03",
+  "private_key_content",
+  "private_key_file",
+  "csr_data_section",
+  "csr_config_file_content",
+  "csr_config_file",
+  "taxpayer_csr_content",
+  "taxpayer_csr_file",
+  "column_break_4pgoe",
+  "taxpayer_csr_b64encoded",
+  "compliance_csid_data_section",
+  "compliance_request_id",
+  "compliance_secret",
+  "column_break_vqeuq",
+  "compliance_binary_security_token",
+  "production_csid_data_section",
+  "production_request_id",
+  "production_secret",
+  "column_break_5zui1",
+  "production_binary_security_token",
+  "section_break_ztar6",
+  "default_pih",
+  "column_break_vx8pn",
+  "current_pih"
+ ],
+ "fields": [
+  {
+   "fieldname": "common_name",
+   "fieldtype": "Select",
+   "label": "Common Name",
+   "options": "ERPNext Zatca Integration"
+  },
+  {
+   "fieldname": "egs_serial_number",
+   "fieldtype": "Data",
+   "label": "EGS serial number",
+   "read_only": 1
+  },
+  {
+   "default": "1000",
+   "description": "1100 for Standard (B2B) and Simplified invoices (B2C)<br>\n1000 for Standard invoices only (B2B) <br>\n0100 for Simplified invoices only (B2C) ",
+   "fieldname": "invoice_type",
+   "fieldtype": "Select",
+   "label": "Invoice type(functionality map)",
+   "options": "1100\n1000\n0100"
+  },
+  {
+   "fieldname": "column_break_jb4cg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "organization_unit_name",
+   "fieldtype": "Data",
+   "label": "Organization unit name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "organization_name",
+   "fieldtype": "Link",
+   "label": "Organization Name",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "organization_name.email",
+   "fetch_if_empty": 1,
+   "fieldname": "organization_email",
+   "fieldtype": "Data",
+   "label": "Organization Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_liapp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "location_address",
+   "fieldtype": "Link",
+   "label": "Address",
+   "options": "Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "industry",
+   "fieldtype": "Link",
+   "label": "Industry",
+   "options": "Industry Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4pgoe",
+   "fieldtype": "Column Break",
+   "label": " "
+  },
+  {
+   "fieldname": "private_key_content",
+   "fieldtype": "Small Text",
+   "label": "Private Key Content",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_zlmi5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "base_url",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Base URL",
+   "options": "\nhttps://gw-fatoora.zatca.gov.sa/e-invoicing/developer-portal\nhttps://gw-fatoora.zatca.gov.sa/e-invoicing/simulation\nhttps://gw-fatoora.zatca.gov.sa/e-invoicing/core",
+   "reqd": 1
+  },
+  {
+   "fieldname": "taxpayer_csr_b64encoded",
+   "fieldtype": "Small Text",
+   "label": "Taxpayer CSR B64Encoded",
+   "read_only": 1
+  },
+  {
+   "fieldname": "compliance_csid_data_section",
+   "fieldtype": "Section Break",
+   "label": "Compliance CSID Data"
+  },
+  {
+   "fieldname": "compliance_request_id",
+   "fieldtype": "Data",
+   "label": "Compliance Request ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "compliance_secret",
+   "fieldtype": "Data",
+   "label": "Compliance Secret",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vqeuq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "compliance_binary_security_token",
+   "fieldtype": "Long Text",
+   "label": "Compliance Binary Security Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_csid_data_section",
+   "fieldtype": "Section Break",
+   "label": "Production CSID Data"
+  },
+  {
+   "fieldname": "production_request_id",
+   "fieldtype": "Data",
+   "label": "Production Request ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_secret",
+   "fieldtype": "Data",
+   "label": "Production Secret",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5zui1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "production_binary_security_token",
+   "fieldtype": "Long Text",
+   "label": "Production Binary Security Token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_ztar6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "configuration_section",
+   "fieldtype": "Section Break",
+   "label": "Configuration"
+  },
+  {
+   "fieldname": "scheme",
+   "fieldtype": "Select",
+   "label": "Scheme",
+   "options": "\nCommercial Registration number\nMOMRAH license\nMHRSD license\n700 Number\nMISA license\nOther OD",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "organization_name.tax_id",
+   "fetch_if_empty": 1,
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "label": "Organization identifier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cr_number",
+   "fieldtype": "Data",
+   "label": "CR Number",
+   "reqd": 1
+  },
+  {
+   "default": "SA",
+   "fieldname": "country_code",
+   "fieldtype": "Data",
+   "label": "Country",
+   "reqd": 1
+  },
+  {
+   "fieldname": "address_display",
+   "fieldtype": "Text",
+   "label": "Address Display",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vx8pn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_pih",
+   "fieldtype": "Small Text",
+   "label": "Default PIH",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_pih",
+   "fieldtype": "Small Text",
+   "label": "Current PIH",
+   "read_only": 1
+  },
+  {
+   "fieldname": "zatca_invoice_posting_mechanism",
+   "fieldtype": "Select",
+   "label": "Zatca Invoice Posting Mechanism",
+   "options": "Submit Event\nManual"
+  },
+  {
+   "fieldname": "private_key_file",
+   "fieldtype": "Attach",
+   "label": "Private Key File",
+   "read_only": 1
+  },
+  {
+   "fieldname": "csr_config_file",
+   "fieldtype": "Attach",
+   "label": "CSR Config file",
+   "read_only": 1
+  },
+  {
+   "fieldname": "csr_config_file_content",
+   "fieldtype": "Small Text",
+   "label": "CSR Config file Content",
+   "read_only": 1
+  },
+  {
+   "fieldname": "public_key_content",
+   "fieldtype": "Small Text",
+   "label": "Public Key Content",
+   "read_only": 1
+  },
+  {
+   "fieldname": "public_key_file",
+   "fieldtype": "Attach",
+   "label": "Public Key File",
+   "read_only": 1
+  },
+  {
+   "fieldname": "public_and_private_key_section",
+   "fieldtype": "Section Break",
+   "label": "Public and Private Key"
+  },
+  {
+   "fieldname": "csr_data_section",
+   "fieldtype": "Section Break",
+   "label": "CSR Data"
+  },
+  {
+   "fieldname": "column_break_pcx03",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "taxpayer_csr_content",
+   "fieldtype": "Small Text",
+   "label": "Taxpayer CSR Content",
+   "read_only": 1
+  },
+  {
+   "fieldname": "taxpayer_csr_file",
+   "fieldtype": "Attach",
+   "label": "Taxpayer CSR File",
+   "read_only": 1
+  },
+  {
+   "fieldname": "compliance_invoice_section",
+   "fieldtype": "Section Break",
+   "label": "Compliance Invoice"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fetch_from": "organization_name.company_name",
+   "fieldname": "company",
+   "fieldtype": "Read Only",
+   "label": "Company"
+  },
+  {
+   "fieldname": "column_break_egzhv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_vkyll",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval: ['1000', '1100'].includes(doc.invoice_type)",
+   "fieldname": "standard_invoices_section",
+   "fieldtype": "Section Break",
+   "label": "Standard Invoices"
+  },
+  {
+   "fieldname": "standard_invoice",
+   "fieldtype": "Data",
+   "label": "Standard Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "standard_debit_invoice",
+   "fieldtype": "Data",
+   "label": "Standard Debit Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_e2z8r",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "standard_credit_invoice",
+   "fieldtype": "Data",
+   "label": "Standard Credit Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval: ['0100', '1100'].includes(doc.invoice_type)",
+   "fieldname": "simplified_invoices_section",
+   "fieldtype": "Section Break",
+   "label": "Simplified Invoices"
+  },
+  {
+   "fieldname": "simplified_invoice",
+   "fieldtype": "Data",
+   "label": "Simplified Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "simplified_debit_invoice",
+   "fieldtype": "Data",
+   "label": "Simplified Debit Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_oyzwq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "simplified_credit_invoice",
+   "fieldtype": "Data",
+   "label": "Simplified Credit Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "income_account",
+   "fieldtype": "Link",
+   "label": "Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "taxes_and_charges",
+   "fieldtype": "Link",
+   "label": "Sales Taxes and Charges Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "debit_to",
+   "fieldtype": "Link",
+   "label": "Debit To",
+   "options": "Account"
+  },
+  {
+   "fieldname": "customer_address",
+   "fieldtype": "Link",
+   "label": "Customer Address",
+   "options": "Address"
+  },
+  {
+   "fieldname": "customer_co",
+   "fieldtype": "Link",
+   "label": "Customer CO",
+   "link_filters": "[[\"Customer\",\"customer_type\",\"=\",\"Company\"]]",
+   "options": "Customer"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-05 19:03:41.486851",
+ "modified_by": "Administrator",
+ "module": "ZATCA E-Invoice",
+ "name": "ZATCA Settings",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
